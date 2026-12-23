@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivek Kumar, Product Lead</title>
+<meta name="description" content="Four case studies by Vivek Kumar, Product Lead in Rotterdam: two from a licensed European exchange, two AI tools built and measured on his own.">
+<meta name="theme-color" content="#ffc917">
+<meta property="og:title" content="Vivek Kumar, Product Lead">
+<meta property="og:description" content="Four case studies: two from a licensed European exchange, two AI tools you can watch running.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vivekkr06.github.io/">
+<meta property="og:image" content="https://vivekkr06.github.io/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc917'/%3E%3Cpath d='M4 8h8v7h8v8h8' fill='none' stroke='%2312294d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the case studies</a>
+
+<header class="hero">
+  <nav class="wrap" aria-label="Main">
+    <strong>Vivek Kumar</strong>
+    <a href="#work">Work</a>
+    <a href="#ai">AI projects</a>
+    <a href="#before">Background</a>
+    <a href="https://www.linkedin.com/in/kumarvivek06/">LinkedIn</a>
+  </nav>
+  <div class="wrap hero-grid">
+    <div class="intro">
+      <h1>I build products where being wrong costs money</h1>
+      <p>I'm Product Lead at ETPA, a licensed European exchange for short-term power trading, where I took a new auction platform from zero to MVP in 11 months. It now has regulatory approval to go live in 3 EU countries, and I built the pricing model and business case behind its €2M revenue target for 2027.</p>
+      <p>I also build AI tools, at work and on my own, and measure whether they can be trusted. Based in Rotterdam.</p>
+    </div>
+    <figure class="auction">
+      <p class="rule">Uniform-price clearing: everyone who bids above the clearing price pays the same market rate.</p>
+      <svg id="book" role="img" aria-labelledby="outcome"></svg>
+      <div class="bid">
+        <label for="bid">Your bid <output id="bidOut" for="bid">€70</output></label>
+        <input id="bid" type="range" min="10" max="95" value="70">
+      </div>
+      <p id="outcome" aria-live="polite"></p>
+      <figcaption>A toy auction, not ETPA's system. Move your bid and it clears again.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+<section id="work" class="light">
+  <div class="wrap">
+    <h2>Work at ETPA</h2>
+    <p class="agents">AI agents I built in Python run in production here, handling Slack standups and trade checks every day.</p>
+
+    <article>
+      <div class="text">
+        <h3>Wallet holds that lifted order volume 15%</h3>
+        <dl class="stats">
+          <div><dt>order volume within two months</dt><dd>+15%</dd></div>
+          <div><dt>target users watched in the sandbox</dt><dd>8–10</dd></div>
+        </dl>
+        <dl class="story">
+          <dt>Problem</dt><dd>Buyers have to fund a wallet before an auction closes. An order without money behind it is a risk to the exchange, and nothing warned users when they were running short.</dd>
+          <dt>Insight</dt><dd>Sandbox sessions and funnel tracking pointed to the same spot: topping up the wallet sits right in the middle of placing an order.</dd>
+          <dt>Solution</dt><dd>Each order reserves its maximum cost when it's placed, then settles at the auction result. Alerts before the deadline prompt a top-up. I designed the logic and the flows, and engineering built them.</dd>
+          <dt>Result</dt><dd>Order volume rose 15% within two months, with every order funded before it's accepted.</dd>
+        </dl>
+      </div>
+      <figure class="wallet">
+        <div class="sum"><span>Wallet</span><b>€100,000</b></div>
+        <div class="bar" id="bar"><i class="paid"></i><i class="held"></i><i class="free"></i></div>
+        <ul id="legend">
+          <li class="paid"><span>Paid</span><b></b></li>
+          <li class="held"><span>On hold</span><b></b></li>
+          <li class="free"><span>Free to use</span><b></b></li>
+        </ul>
+        <p id="walletMsg" aria-live="polite"></p>
+        <button id="walletBtn" type="button">Place the order</button>
+        <figcaption>How a hold works, with made-up numbers. This isn't a product screenshot.</figcaption>
+      </figure>
+    </article>
+
+    <article>
+      <div class="text">
+        <h3>Customer onboarding cut from 6 weeks to 9 days</h3>
+        <dl class="stats">
+          <div><dt>to go live, down from 6 weeks</dt><dd>9 days</dd></div>
+          <div><dt>early adopters in 3 EU countries</dt><dd>5+</dd></div>
+        </dl>
+        <dl class="story">
+          <dt>Problem</dt><dd>Getting an institutional customer started on the new auction product took six weeks.</dd>
+          <dt>Insight</dt><dd>Watching first-time users in the sandbox showed where they slowed down: entering orders and funding the wallet.</dd>
+          <dt>Solution</dt><dd>Quick-view widgets built from those sessions, plus demo scripts and onboarding material so customers needed less hand-holding.</dd>
+          <dt>Result</dt><dd>New customers are ready in 9 days.</dd>
+        </dl>
+      </div>
+      <figure class="weeks">
+        <div id="days" role="img" aria-label="A six-week calendar of 42 days. Only the first 9 are filled in."></div>
+        <figcaption>Each square is a day. Filled squares are what onboarding takes now, and the outlines are what it used to take.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section id="ai" class="dark">
+  <div class="wrap">
+    <h2>AI projects, built on my own</h2>
+
+    <article>
+      <div class="text">
+        <h3>Letter Decoder explains official Dutch letters in plain English</h3>
+        <dl class="stats">
+          <div><dt>test answers with an invented detail</dt><dd>0 of 39</dd></div>
+          <div><dt>score on my evaluation</dt><dd>97%</dd></div>
+          <div><dt>typical time per letter</dt><dd>9 s</dd></div>
+        </dl>
+        <dl class="story">
+          <dt>Problem</dt><dd>Translation gives you the words of a tax letter, but not whether it's a bill, what to do, or by when.</dd>
+          <dt>Insight</dt><dd>Prompts reduce invented facts but don't stop them. Code can.</dd>
+          <dt>Solution</dt><dd>Photograph a letter and get the urgency, the deadline and the next step. Plain Python then removes any date, amount or payment method that isn't in the letter.</dd>
+          <dt>Trade-off</dt><dd>The most accurate model pair scored 99% but took 35 seconds and cost three times as much. I chose the one that answers in 9.</dd>
+        </dl>
+        <p class="more"><a href="https://github.com/vivekkr06/dutch-letter-decoder">Letter Decoder on GitHub</a></p>
+      </div>
+      <figure class="clip">
+        <video controls muted playsinline preload="none" width="1280" height="834" poster="media/letter-decoder.jpg" src="media/letter-decoder.mp4" aria-label="Screen recording: a photo of a Dutch payment reminder is decoded into a deadline, actions, amounts and explained terms."></video>
+        <figcaption>The app replaying a saved evaluation run at its original speed. The letter is fictional.</figcaption>
+      </figure>
+    </article>
+
+    <article>
+      <div class="text">
+        <h3>Modelwise sends each AI request to the cheapest model that gets it right</h3>
+        <dl class="stats">
+          <div><dt>cost, at the same 93.3% quality</dt><dd>−12%</dd></div>
+          <div><dt>cheaper than always using the largest model</dt><dd>78%</dd></div>
+          <div><dt>AI judge agreement with blind human labels</dt><dd>84%</dd></div>
+        </dl>
+        <dl class="story">
+          <dt>Problem</dt><dd>AI products often pay large-model prices for questions a small model would get right.</dd>
+          <dt>Insight</dt><dd>Measure first. On 90 test prompts the mid-size model matched the largest at about a quarter of the price.</dd>
+          <dt>Solution</dt><dd>A router predicts which prompts the small model will answer correctly, with one threshold to trade cost against quality.</dd>
+          <dt>Limit</dt><dd>90 prompts is a small test. The saving could be anywhere from 6% to 19%, and it comes mostly from easier maths questions.</dd>
+        </dl>
+        <p class="more"><a href="https://github.com/vivekkr06/modelwise">Modelwise on GitHub</a></p>
+      </div>
+      <figure class="clip">
+        <video controls muted playsinline preload="none" width="1280" height="834" poster="media/modelwise.jpg" src="media/modelwise.mp4" aria-label="Screen recording: moving the router threshold changes pass rate and cost, then resets to the trained setting."></video>
+        <figcaption>The demo app on its recorded test results. Lowering the threshold saves money until quality drops.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section id="before" class="light">
+  <div class="wrap">
+    <h2>Background</h2>
+    <ul class="jobs">
+      <li><b>Buyo &amp; Fintech Advisory</b><span>Founder &amp; Strategy Consultant, 2023⁠–⁠2025</span><p>Built and piloted a Dutch specialty grocery marketplace, then advised a European fintech ahead of its Series A.</p></li>
+      <li><b>EVBox</b><span>Technical Product Manager, 2022⁠–⁠2023</span><p>Owned the cloud roadmap for a platform handling about 200,000 events an hour. System downtime fell 25% in three months.</p></li>
+      <li><b>ASML</b><span>Scrum Master, 2018⁠–⁠2022</span><p>Automated machine calibration, saving 2 hours per system and about $1.2M a year.</p></li>
+      <li><b>Education</b><span>Eindhoven and Amsterdam</span><p>MSc in Electrical Engineering, TU Eindhoven. Executive MBA, Amsterdam Business School.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Talk to me about a product that has to be right</h2>
+    <p class="links"><a href="https://www.linkedin.com/in/kumarvivek06/">Message me on LinkedIn</a> <a href="https://github.com/vivekkr06">See my code on GitHub</a> <a href="mailto:vivekkr0611@gmail.com">vivekkr0611@gmail.com</a></p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
